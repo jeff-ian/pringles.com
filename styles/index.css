@@ -43,6 +43,10 @@ input {
   border:none
 }
 
+header input {
+  font: inherit;   /* typed text matches the header */
+}
+
 input::placeholder{
   font-family: var(--font-sans);
    font-weight:700;
