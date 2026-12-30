@@ -1,0 +1,70 @@
+.can-slider {
+  --u: min(0.8px, 0.12vh);   /* KNOB: overall can size */
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: #D12D2C;
+}
+
+.can-track { position: absolute; inset: 0; }
+
+/* All cans start stacked in the center; JS will spread them */
+.can-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.can-lid {
+  width: calc(224 * var(--u));
+  height: calc(22 * var(--u));
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(to right, #ccc, #fff 30%, #fff 45%, #bbb 75%, #777);
+  position: relative;
+  z-index: 1;
+}
+
+.can-rim {
+  width: calc(214 * var(--u));
+  height: calc(6 * var(--u));
+  background: linear-gradient(to right, #777, #fff 45%, #888 80%, #444);
+}
+
+.can-body {
+  position: relative;
+  width: calc(210 * var(--u));
+  height: calc(460 * var(--u));
+  border-radius: 0 0 8px 8px;
+  background-color: #d8d5cf;            /* the "naked" color */
+  background-size: auto 100%;           /* for the labels later */
+  background-position: center;
+  box-shadow: 0 25px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Shading that makes the flat box look round */
+.can-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to right,
+    rgba(0,0,0,.55), rgba(0,0,0,.12) 15%, rgba(255,255,255,.28) 32%,
+    rgba(255,255,255,.05) 48%, rgba(0,0,0,.08) 65%,
+    rgba(0,0,0,.42) 85%, rgba(0,0,0,.72));
+}
+
+.can-base {
+  width: calc(210 * var(--u));
+  height: calc(10 * var(--u));
+  margin-top: -2px;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(to right, #555, #fff 45%, #777 80%, #222);
+}
+
+.can-slider {
+  isolation: isolate;   /* keeps the cans' z-index inside this section */
+}

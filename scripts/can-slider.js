@@ -1,52 +1,58 @@
-const slider = document.querySelector(".can-slider");
-const cans = gsap.utils.toArray(".can-item");
+{// ====== KNOBS ======
+const SETTINGS = {
+  spacing: 0.18,        // gap between cans, as a share of screen width
+  shrink: 0.15,         // how much smaller each step away from the middle is
+  scrollPerCan: 100,    // scroll needed per can, in % of screen height
+  smoothing: 0.5,       // bigger = floatier
+};
 
-let target = 0;    // where the wheel says we should be
-let current = 0;   // where we are now
+// ====== EFFECT ======
+gsap.registerPlugin(ScrollTrigger);
 
-// 1. SCROLL: listen to the wheel
-slider.addEventListener("wheel", (e) => {
-  e.preventDefault();               // stops the page scrolling
-  target -= e.deltaY * 1.15;
-}, { passive: false });
+const track = document.querySelector(".can-track");
+const originals = gsap.utils.toArray(".can-stage");
 
-// Every frame: ease towards the target and place the cans
-gsap.ticker.add(() => {
-  const dt = gsap.ticker.deltaTime / 1000;
-  current += (target - current) * (1 - Math.exp(-2.3 * dt));
+// Copy your 4 cans once, so both sides of the main can stay filled
+originals.forEach((can) => track.appendChild(can.cloneNode(true)));
 
-  const width = window.innerWidth;
-  const spacing = width * 0.25;
-  const half = (cans.length * spacing) / 2;
+const cans = gsap.utils.toArray(".can-stage");
+const half = cans.length / 2;
+const wrap = gsap.utils.wrap(-half, half);
+const state = { index: 0 };          // which can is in the middle
 
+function render() {
   cans.forEach((can, i) => {
-    const x = gsap.utils.wrap(-half, half, i * spacing + current); // loop
-    const across = gsap.utils.clamp(0, 1, 0.5 + x / width);        // 0 left, 1 right
-    const focus = Math.sin(across * Math.PI);                      // 1 in the middle
+    const offset = wrap(i - state.index);   // 0 = middle, -1 = left, 1 = right
+    const distance = Math.abs(offset);
 
     gsap.set(can, {
       xPercent: -50,
       yPercent: -50,
-      x,
-      scale: 0.55 + focus * 0.8,
-      zIndex: Math.round(focus * 10),
-      filter: `brightness(${0.7 + focus * 0.4})`,
+      x: offset * window.innerWidth * SETTINGS.spacing,
+      y: 0,
+      scale: 1 - distance * SETTINGS.shrink,
+      zIndex: 10 - Math.round(distance),
+      autoAlpha: gsap.utils.clamp(0, 1, 3 - distance),  // shows 2 per side
     });
   });
+}
+
+// Scrolling moves the cans to the left, one at a time
+const steps = originals.length - 1;
+
+gsap.to(state, {
+  index: steps,
+  ease: "none",
+  onUpdate: render,
+  scrollTrigger: {
+    trigger: ".can-slider",
+    start: "top top",
+    end: "+=" + steps * SETTINGS.scrollPerCan + "%",
+    pin: true,
+    scrub: SETTINGS.smoothing,
+    snap: 1 / steps,               // settles with a can in the middle
+  },
 });
 
-// 2. ROTATION: hover, wait a moment, spin once
-cans.forEach((can) => {
-  const img = can.querySelector("img");
-
-  const timer = gsap.delayedCall(0.26, () => {
-    if (Math.abs(target - current) > 20) return timer.restart(true); // still moving
-    gsap.fromTo(img,
-      { rotationY: 0 },
-      { rotationY: 360, duration: 1.5, ease: "power2.inOut",
-        transformPerspective: 800, overwrite: true });
-  }).pause();
-
-  can.addEventListener("pointerenter", () => timer.restart(true));
-  can.addEventListener("pointerleave", () => timer.pause());
-});
+window.addEventListener("resize", render);
+render();}
