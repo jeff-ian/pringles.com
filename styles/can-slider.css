@@ -3,7 +3,7 @@
   position: relative;
   height: 100vh;
   overflow: hidden;
-  background: #D12D2C;
+  background: #d8d5cf;
 }
 
 .can-track { position: absolute; inset: 0; }
@@ -66,5 +66,9 @@
 }
 
 .can-slider {
-  isolation: isolate;   /* keeps the cans' z-index inside this section */
+  --u: min(0.6px, 0.085vh);   /* can size, small enough to clear the lines */
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
 }

@@ -38,3 +38,5 @@
   position: relative;
   z-index: 2;
 }
+
+.reveal-text { pointer-events: none; }   /* lets the hover reach the main can */
