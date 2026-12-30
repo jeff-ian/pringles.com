@@ -28,7 +28,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #DFB75B;
+  background-color:#E3E3E1;
   color: black;
   clip-path: circle(0% at 50% 50%);
+}
+
+/* Keeps the two lines on top of the circle */
+.reveal-text {
+  position: relative;
+  z-index: 2;
 }

@@ -28,7 +28,7 @@ a {
   height:2.5rem;
   font-size:1rem;
   font-weight: 700;
-  z-index: 2;
+  z-index: 100;
 }
 
 img {
@@ -51,7 +51,7 @@ input::placeholder{
 }
 
 main {
-  padding-top:3.5rem;
+  padding-top:2.5rem;
   min-height:100vh;
   background-image:url(../images/hero-background.jpeg);
   background-size: cover;
@@ -73,7 +73,10 @@ header {
   font-size: 1rem;
   padding:0 2rem;
   justify-content:space-between;
-  width:100%
+  width:100%;
+  position:fixed;
+  z-index:1000;
+
 }
 
 header > div {
@@ -114,6 +117,7 @@ header svg {
   display: flex;
   align-items: center;
   flex-direction: column;
+  padding-top:10rem
 }
 
 .hero-prim-text {
