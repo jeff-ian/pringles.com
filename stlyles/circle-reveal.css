@@ -1,0 +1,34 @@
+/* The red section: full screen, with the two lines dead center */
+.new-pr-page {
+  position: relative;
+  height: 100vh;
+  height: 100svh;          /* better on mobile, where supported */
+  padding-top: 0;          /* cancels the 10rem in index.css */
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;         /* shows that it's clickable */
+}
+
+/* The two lines, with a gap for the circle to emerge from */
+.reveal-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  line-height: 1.2;
+}
+
+.line {
+  display: block;
+}
+
+/* The "next page", hidden inside a zero-size circle */
+.reveal-layer {
+  position: absolute;
+  inset: 0;                /* covers the whole section */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #DFB75B;
+  color: black;
+  clip-path: circle(0% at 50% 50%);
+}
