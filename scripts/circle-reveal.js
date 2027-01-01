@@ -1,22 +1,25 @@
 {
   // ====== KNOBS ======
-  const SETTINGS = {
+    const SETTINGS = {
     // Reveal
     revealScroll: 150,      // % of screen height to open the circle
     pushDistance: 0.36,     // how far each line moves, share of screen height
-    fadeDistance: 100,      // pixels the circle travels while a line fades (bigger = slower)    pause: 0.3,             // rest between the circle and the cans
+    fadeDistance: 100,      // bigger = lines fade more slowly
+    pageColor: "#DFB75B",   // color inside the circle
+    pause: 0.3,             // rest between the circle and the cans
 
     // Cans
-    arcRadius: 0.5,
-    arcStep: 22,
-    mainScale: 1.2,
-    sideScale: 0.85,
-    shrink: 0.12,
-    blur: 5,          // strength: pixels added per step from the middle
-    blurStart: 1,     // steps from the middle that stay sharp (1 = neighbors sharp too)
-    blurMax: 10,      // the most any can gets blurred, in pixels    spinTime: 1.5,
+    arcRadius: 0.5,         // wheel size (bigger = flatter arc)
+    arcStep: 22,            // degrees between cans
+    mainScale: 1.2,         // middle can size
+    sideScale: 0.85,        // neighbor size
+    shrink: 0.12,           // extra shrink for outer cans
+    blur: 5,                // blur strength
+    blurStart: 1,           // steps from the middle that stay sharp
+    blurMax: 10,            // maximum blur in pixels
+    spinTime: 1.5,          // seconds for one hover spin
     scrollPerCan: 100,      // % of screen height per can
-    smoothing: 0.5,
+    smoothing: 0.5,         // bigger = floatier
   };
 
   // ====== CANS ======

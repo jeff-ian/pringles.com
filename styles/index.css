@@ -112,6 +112,30 @@ header svg {
   gap:0.2rem
 }
 
+/* ===== Nav chevrons: Shop, About, Learn ===== */
+.header-grid:has(> a) {
+  --spin-speed: 0.1s;   /* KNOB: lower = faster, higher = slower */
+  align-items: center;
+  cursor: pointer;
+}
+
+/* resting: points down */
+.header-grid:has(> a) > svg {
+  transition: transform var(--spin-speed) ease-in-out;
+}
+
+/* hover or keyboard focus: rotates once, ends pointing up */
+.header-grid:has(> a):hover > svg,
+.header-grid:has(> a):focus-within > svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-grid:has(> a) > svg {
+    transition: none;
+  }
+}
+
 .logo-container {
   width:6rem;
 
